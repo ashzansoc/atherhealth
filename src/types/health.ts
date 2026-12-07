@@ -153,6 +153,20 @@ export interface TimeframeStats {
   sleepConsistency: number;
 }
 
+export interface AllergyItem {
+  id: string;
+  name: string;
+  category: 'Medication' | 'Food' | 'Environment';
+  severity: 'mild' | 'moderate' | 'severe';
+  notes?: string;
+}
+
+export interface EmergencyContact {
+  name: string;
+  relation: string;
+  phone: string;
+}
+
 export interface FamilyProfile {
   id: string;
   firstName: string;
@@ -160,6 +174,12 @@ export interface FamilyProfile {
   relation: string;
   initials: string;
   age: number;
+  dob?: string;
+  sex?: 'Male' | 'Female' | 'Other';
+  phone?: string;
+  phoneVerified?: boolean;
+  email?: string;
+  city?: string;
   avatarUrl?: string;
   abhaId: string;
   heightCm: number;
@@ -167,6 +187,9 @@ export interface FamilyProfile {
   bloodGroup: string;
   bloodVerified: boolean;
   allergies: string;
+  allergyItems?: AllergyItem[];
+  clinicalFocus?: string;
+  emergencyContact?: EmergencyContact;
   surgeries: string;
   elderlyCareMode?: boolean;
   statusNote: string;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface AvatarProps {
   src?: string;
@@ -16,6 +16,10 @@ export function Avatar({
   fallbackClassName = 'bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container',
 }: AvatarProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     return (

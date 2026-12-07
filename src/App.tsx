@@ -17,6 +17,7 @@ import { HomeView } from './components/HomeView';
 import { MyHealthView } from './components/MyHealthView';
 import { DailyHealthView } from './components/DailyHealthView';
 import { ProfileView } from './components/ProfileView';
+import { UserInfoView } from './components/UserInfoView';
 import { AiAssistantView } from './components/AiAssistantView';
 import { HealthModals, type ActiveModalType } from './components/HealthModals';
 import { initNativeBridge, syncNativeSystemUI, triggerHaptic } from './lib/native';
@@ -53,6 +54,7 @@ export default function App() {
   });
 
   const [activeTab, setActiveTab] = useState<TabId>('home');
+  const [showUserInfo, setShowUserInfo] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [modalState, setModalState] = useState<{ type: ActiveModalType; payload?: string }>({
@@ -87,6 +89,10 @@ export default function App() {
           setModalState({ type: null });
           return true;
         }
+        if (activeTab === 'profile' && showUserInfo) {
+          setShowUserInfo(false);
+          return true;
+        }
         if (activeTab !== 'home') {
           setActiveTab('home');
           return true;
@@ -94,7 +100,7 @@ export default function App() {
         return false;
       },
     });
-  }, [modalState.type, activeTab]);
+  }, [modalState.type, activeTab, showUserInfo]);
 
   function showToast(msg: string) {
     setToast(msg);
@@ -289,6 +295,14 @@ export default function App() {
       .join('');
     const id = `member-${Date.now()}`;
 
+    const relLower = member.relation.toLowerCase();
+    const inferredSex: 'Male' | 'Female' | 'Other' =
+      /(mother|mom|daughter|sister|wife|aunt|grandmother|niece|female)/.test(relLower)
+        ? 'Female'
+        : /(father|dad|son|brother|husband|uncle|grandfather|nephew|male)/.test(relLower)
+        ? 'Male'
+        : 'Other';
+
     const newProfile: FamilyProfile = {
       ...INITIAL_PROFILES[0],
       id,
@@ -297,11 +311,24 @@ export default function App() {
       relation: member.relation,
       initials: initials || 'FM',
       age: member.age,
+      dob: '01 Jan 1995',
+      sex: inferredSex,
+      phone: '+91 98204 51290',
+      phoneVerified: true,
+      email: `${firstName.toLowerCase()}@aetherhealth.in`,
+      city: 'Bengaluru, Karnataka',
       avatarUrl: undefined,
       abhaId: `91-${Math.floor(1000 + Math.random() * 8999)}-${Math.floor(1000 + Math.random() * 8999)}-1024`,
       bloodGroup: member.bloodGroup,
       bloodVerified: true,
       allergies: 'None known',
+      allergyItems: [],
+      clinicalFocus: 'Annual preventive health check-up',
+      emergencyContact: {
+        name: INITIAL_PROFILES[0].fullName,
+        relation: 'Primary Account Holder',
+        phone: '+91 98204 51290',
+      },
       surgeries: 'None',
       elderlyCareMode: member.elderlyCareMode,
       statusNote: member.elderlyCareMode
@@ -362,6 +389,7 @@ export default function App() {
       activeTab={activeTab}
       onSelectTab={(tab) => {
         void triggerHaptic('selection');
+        setShowUserInfo(false);
         setActiveTab(tab);
       }}
       profiles={profiles}
@@ -377,6 +405,7 @@ export default function App() {
       onOpenNotifications={() => setModalState({ type: 'notifications' })}
       darkMode={darkMode}
       onToggleDarkMode={() => setDarkMode((d) => !d)}
+      hideMobileHeader={activeTab === 'profile' && showUserInfo}
     >
       {activeTab === 'home' && (
         <HomeView
@@ -405,7 +434,7 @@ export default function App() {
         />
       )}
 
-      {activeTab === 'profile' && (
+      {activeTab === 'profile' && !showUserInfo && (
         <ProfileView
           profiles={profiles}
           activeProfile={activeProfile}
@@ -417,7 +446,25 @@ export default function App() {
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode((d) => !d)}
           onAskAiWithPrompt={handleAskAiWithPrompt}
+          onOpenUserInfo={() => {
+            void triggerHaptic('selection');
+            setShowUserInfo(true);
+          }}
           onOpenModal={(type) => setModalState({ type })}
+        />
+      )}
+
+      {activeTab === 'profile' && showUserInfo && (
+        <UserInfoView
+          profile={activeProfile}
+          onBack={() => {
+            void triggerHaptic('selection');
+            setShowUserInfo(false);
+          }}
+          onSave={(updates) => {
+            updateActiveProfile((p) => ({ ...p, ...updates }));
+            showToast('User information saved');
+          }}
         />
       )}
 

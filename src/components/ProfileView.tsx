@@ -1,6 +1,7 @@
 import type { FamilyProfile } from '../types/health';
 import { Avatar } from './Avatar';
 import { BrandMark } from './BrandMark';
+import { getUserMemojiUrl } from '../lib/memoji';
 
 interface ProfileViewProps {
   profiles: FamilyProfile[];
@@ -9,6 +10,7 @@ interface ProfileViewProps {
   darkMode: boolean;
   onToggleDarkMode: () => void;
   onAskAiWithPrompt: (prompt: string) => void;
+  onOpenUserInfo: () => void;
   onOpenModal: (
     modal:
       | 'edit-profile'
@@ -27,6 +29,7 @@ export function ProfileView({
   darkMode,
   onToggleDarkMode,
   onAskAiWithPrompt,
+  onOpenUserInfo,
   onOpenModal,
 }: ProfileViewProps) {
   const familyMembers = profiles.filter((p) => p.id !== activeProfile.id);
@@ -67,7 +70,7 @@ export function ProfileView({
               <div className="flex items-center gap-gutter-md min-w-0">
                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-vital-lime shrink-0">
                   <Avatar
-                    src={activeProfile.avatarUrl}
+                    src={getUserMemojiUrl(activeProfile)}
                     alt={activeProfile.fullName}
                     initials={activeProfile.initials}
                     className="w-full h-full"
@@ -91,7 +94,7 @@ export function ProfileView({
               </div>
               <button
                 type="button"
-                onClick={() => onOpenModal('edit-profile')}
+                onClick={onOpenUserInfo}
                 aria-label="Edit profile"
                 className="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity"
               >
@@ -132,15 +135,12 @@ export function ProfileView({
                     }`}
                   >
                     <div className="flex items-center gap-gutter-md min-w-0">
-                      <span
-                        className={`w-9 h-9 rounded-full flex items-center justify-center font-label text-label-md font-semibold shrink-0 ${
-                          member.elderlyCareMode
-                            ? 'bg-status-attention-container text-status-attention'
-                            : 'bg-status-info-container text-status-info'
-                        }`}
-                      >
-                        {member.initials}
-                      </span>
+                      <Avatar
+                        src={getUserMemojiUrl(member)}
+                        alt={member.fullName}
+                        initials={member.initials}
+                        className="w-9 h-9"
+                      />
                       <div className="min-w-0">
                         <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">
                           {member.fullName} · {member.relation}
