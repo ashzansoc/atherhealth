@@ -30,7 +30,7 @@ export function ModalSheet({ open, onClose, title, subtitle, children }: ModalSh
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[430px] lg:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl lg:rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-gutter-lg lg:p-6 flex flex-col gap-gutter-md"
+        className="w-full md:max-w-lg max-h-[90dvh] overflow-y-auto rounded-t-3xl lg:rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-gutter-lg pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:p-6 flex flex-col gap-gutter-md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant mx-auto lg:hidden" />
@@ -50,7 +50,7 @@ export function ModalSheet({ open, onClose, title, subtitle, children }: ModalSh
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 hover:bg-light-surface-container-high transition-colors"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 hover:bg-light-surface-container-high transition-colors"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               close

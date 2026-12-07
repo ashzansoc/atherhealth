@@ -13,6 +13,7 @@ import type {
   WorkoutEntry,
 } from '../types/health';
 import { ModalSheet } from './ModalSheet';
+import { getApiUrl } from '../lib/api';
 
 export type ActiveModalType =
   | null
@@ -176,7 +177,7 @@ export function HealthModals({
     setMealEstimating(true);
     setMealError(null);
     try {
-      const res = await fetch('/api/ai/analyze-meal', {
+      const res = await fetch(getApiUrl('/api/ai/analyze-meal'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ description: mealDesc, imageBase64, mimeType }),
@@ -243,7 +244,7 @@ export function HealthModals({
         }
       }
 
-      const res = await fetch('/api/ai/analyze-report', {
+      const res = await fetch(getApiUrl('/api/ai/analyze-report'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1194,23 +1195,23 @@ export function HealthModals({
         <div className="rounded-2xl bg-light-secondary text-light-on-secondary p-5 flex flex-col items-center gap-4 text-center">
           <div className="bg-white p-3 rounded-xl">
             <svg viewBox="0 0 100 100" className="w-32 h-32" aria-label="Emergency Medical QR Code">
-              <rect x="4" y="4" width="28" height="28" fill="#0A362C" rx="3" />
+              <rect x="4" y="4" width="28" height="28" fill="#111827" rx="3" />
               <rect x="10" y="10" width="16" height="16" fill="#FFFFFF" rx="1" />
-              <rect x="14" y="14" width="8" height="8" fill="#0A362C" />
-              <rect x="68" y="4" width="28" height="28" fill="#0A362C" rx="3" />
+              <rect x="14" y="14" width="8" height="8" fill="#111827" />
+              <rect x="68" y="4" width="28" height="28" fill="#111827" rx="3" />
               <rect x="74" y="10" width="16" height="16" fill="#FFFFFF" rx="1" />
-              <rect x="78" y="14" width="8" height="8" fill="#0A362C" />
-              <rect x="4" y="68" width="28" height="28" fill="#0A362C" rx="3" />
+              <rect x="78" y="14" width="8" height="8" fill="#111827" />
+              <rect x="4" y="68" width="28" height="28" fill="#111827" rx="3" />
               <rect x="10" y="74" width="16" height="16" fill="#FFFFFF" rx="1" />
-              <rect x="14" y="78" width="8" height="8" fill="#0A362C" />
-              <rect x="40" y="10" width="8" height="8" fill="#0A362C" />
-              <rect x="52" y="14" width="8" height="16" fill="#0A362C" />
-              <rect x="40" y="36" width="18" height="18" fill="#126B55" rx="2" />
-              <rect x="12" y="44" width="16" height="8" fill="#0A362C" />
-              <rect x="68" y="44" width="22" height="8" fill="#0A362C" />
-              <rect x="44" y="68" width="14" height="12" fill="#0A362C" />
-              <rect x="68" y="68" width="10" height="10" fill="#0A362C" />
-              <rect x="82" y="80" width="12" height="14" fill="#0A362C" />
+              <rect x="14" y="78" width="8" height="8" fill="#111827" />
+              <rect x="40" y="10" width="8" height="8" fill="#111827" />
+              <rect x="52" y="14" width="8" height="16" fill="#111827" />
+              <rect x="40" y="36" width="18" height="18" fill="#2563EB" rx="2" />
+              <rect x="12" y="44" width="16" height="8" fill="#111827" />
+              <rect x="68" y="44" width="22" height="8" fill="#111827" />
+              <rect x="44" y="68" width="14" height="12" fill="#111827" />
+              <rect x="68" y="68" width="10" height="10" fill="#111827" />
+              <rect x="82" y="80" width="12" height="14" fill="#111827" />
             </svg>
           </div>
           <div>

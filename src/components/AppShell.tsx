@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, type ReactNode } from 'react';
 import type { FamilyProfile, TabId } from '../types/health';
 import { Avatar } from './Avatar';
+import { BrandMark } from './BrandMark';
 
 interface AppShellProps {
   activeTab: TabId;
@@ -52,19 +53,19 @@ export function AppShell({
   }, [switcherOpen]);
 
   return (
-    <div className="min-h-screen bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface flex flex-col">
-      <div className="min-h-screen w-full max-w-[430px] lg:max-w-6xl mx-auto bg-gradient-to-b from-light-primary-container via-light-background to-light-background dark:from-dark-surface-container-low dark:via-dark-background dark:to-dark-background flex flex-col relative">
+    <div className="min-h-[100dvh] bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface flex flex-col">
+      <div className="min-h-[100dvh] w-full lg:max-w-6xl mx-auto bg-gradient-to-b from-light-primary-container via-light-background to-light-background dark:from-dark-surface-container-low dark:via-dark-background dark:to-dark-background flex flex-col relative">
         {/* Top Brand & Utility Bar */}
-        <header className="px-page-margin lg:px-8 pt-gutter-lg pb-gutter-sm lg:py-5 flex items-center justify-between gap-gutter-sm lg:gap-8">
+        <header className="px-4 sm:px-6 lg:px-8 pt-safe-top lg:pt-5 pb-gutter-sm lg:pb-5 flex items-center justify-between gap-2 lg:gap-8">
           {/* Brand & Active Profile Avatar */}
           <div className="flex items-center gap-gutter-sm min-w-0 shrink-0">
             <button
               type="button"
               onClick={() => onSelectTab('home')}
-              className="flex items-center gap-gutter-sm min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full"
+              className="flex items-center gap-2 min-w-0 min-h-[44px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full"
               aria-label="Go to AetherHealth Home"
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
                 <Avatar
                   src={activeProfile.avatarUrl}
                   alt={activeProfile.fullName}
@@ -72,10 +73,13 @@ export function AppShell({
                   className="w-full h-full"
                 />
               </div>
-              <span className="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0">
-                <strong className="font-bold">aether</strong>
-                <span className="font-normal text-light-primary dark:text-dark-primary">health</span>
-              </span>
+              <div className="flex items-center gap-1 min-w-0">
+                <BrandMark variant="color" alt="AetherHealth logo" className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span className="font-headline text-sm sm:text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0">
+                  <strong className="font-bold">aether</strong>
+                  <span className="font-normal text-light-primary dark:text-dark-primary">health</span>
+                </span>
+              </div>
             </button>
           </div>
 
@@ -110,10 +114,10 @@ export function AppShell({
               type="button"
               onClick={() => onSelectTab('ai')}
               aria-current={activeTab === 'ai' ? 'page' : undefined}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                 activeTab === 'ai'
-                  ? 'bg-light-primary text-light-on-primary shadow-sm'
-                  : 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container hover:bg-light-primary hover:text-light-on-primary'
+                  ? 'bg-gradient-to-tr from-spectrum-blue via-spectrum-violet to-spectrum-rose text-light-on-primary shadow-sm'
+                  : 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container hover:opacity-90'
               }`}
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -124,7 +128,7 @@ export function AppShell({
           </nav>
 
           {/* Right Utility Controls */}
-          <div className="flex items-center gap-gutter-sm shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
             {/* Family Profile Switcher */}
             <div className="relative" ref={switcherRef}>
               <button
@@ -132,10 +136,10 @@ export function AppShell({
                 onClick={() => setSwitcherOpen((prev) => !prev)}
                 aria-expanded={switcherOpen}
                 aria-label={`Switch family profile, currently ${activeProfile.firstName}`}
-                className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-1.5 min-h-[40px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-2.5 sm:px-gutter-md py-1.5 min-h-[44px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald" aria-hidden="true" />
-                <span>{activeProfile.firstName}</span>
+                <span className="max-w-[72px] sm:max-w-none truncate">{activeProfile.firstName}</span>
                 <span
                   className="material-symbols-outlined text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
                   aria-hidden="true"
@@ -205,7 +209,7 @@ export function AppShell({
               type="button"
               onClick={onOpenSearch}
               aria-label="Search health records"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 search
@@ -217,7 +221,7 @@ export function AppShell({
               type="button"
               onClick={onOpenNotifications}
               aria-label={`Notifications, ${unreadNotifications} unread`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
+              className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 notifications
@@ -235,7 +239,7 @@ export function AppShell({
               type="button"
               onClick={onToggleDarkMode}
               aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
+              className="hidden lg:inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change shrink-0"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 {darkMode ? 'light_mode' : 'dark_mode'}
@@ -245,14 +249,14 @@ export function AppShell({
         </header>
 
         {/* View Content */}
-        <div className="flex-1 flex flex-col pb-20 lg:pb-10">{children}</div>
+        <div className="flex-1 flex flex-col pb-nav-safe lg:pb-10">{children}</div>
 
-        {/* Mobile Deep Forest Rounded Bottom Navigation Bar */}
+        {/* Mobile & Tablet Bottom Navigation Bar */}
         <nav
           aria-label="Primary navigation"
-          className="lg:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-light-secondary dark:bg-dark-surface-container-lowest text-light-on-secondary rounded-t-xl px-gutter-sm pt-gutter-sm pb-gutter-md z-40 shadow-lg border-t border-transparent dark:border-dark-outline-variant"
+          className="lg:hidden fixed bottom-0 inset-x-0 w-full bg-light-secondary dark:bg-dark-surface-container-lowest text-light-on-secondary rounded-t-2xl px-2 pt-2 pb-safe-bottom z-40 shadow-lg border-t border-transparent dark:border-dark-outline-variant select-none"
         >
-          <ul className="grid grid-cols-5 items-center">
+          <ul className="grid grid-cols-5 items-center max-w-lg mx-auto">
             <li>
               <button
                 type="button"
@@ -304,10 +308,8 @@ export function AppShell({
                 className="flex flex-col items-center gap-0.5 -mt-5 min-w-[48px]"
               >
                 <span
-                  className={`w-11 h-11 rounded-full flex items-center justify-center border-2 border-light-secondary dark:border-dark-surface-container-lowest shadow-sm transition-transform active:scale-95 ${
-                    activeTab === 'ai'
-                      ? 'bg-vital-lime text-botanical-green'
-                      : 'bg-light-primary text-light-on-primary'
+                  className={`w-11 h-11 rounded-full flex items-center justify-center border-2 border-light-secondary dark:border-dark-surface-container-lowest shadow-sm transition-transform active:scale-95 bg-gradient-to-tr from-spectrum-blue via-spectrum-violet to-spectrum-rose text-light-on-primary ${
+                    activeTab === 'ai' ? 'ring-2 ring-vital-lime' : ''
                   }`}
                 >
                   <span className="material-symbols-outlined text-title-lg" aria-hidden="true">

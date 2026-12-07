@@ -49,7 +49,7 @@ export function DailyHealthView({
       {/* Page Title & Timeframe Switcher */}
       <section
         aria-label="Daily Health header"
-        className="px-page-margin lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm flex-wrap"
+        className="px-4 sm:px-6 lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm flex-wrap"
       >
         <div>
           <p className="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">
@@ -73,7 +73,7 @@ export function DailyHealthView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTimeframe(tf)}
-                className={`rounded-full px-gutter-md py-1.5 min-h-[34px] font-label text-label-sm transition-colors ${
+                className={`rounded-full px-gutter-md py-1.5 min-h-[40px] font-label text-label-sm transition-colors ${
                   active
                     ? 'bg-light-primary text-light-on-primary'
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface'
@@ -87,7 +87,7 @@ export function DailyHealthView({
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 px-page-margin lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
           {/* Wearable Vitals Summary */}
           <section aria-label="Wearable vitals" className="grid grid-cols-3 gap-gutter-sm">
@@ -146,7 +146,7 @@ export function DailyHealthView({
               >
                 <polyline
                   fill="none"
-                  stroke="#126B55"
+                  stroke="#2563EB"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -171,7 +171,7 @@ export function DailyHealthView({
                 <button
                   type="button"
                   onClick={() => onOpenModal('log-meal')}
-                  className="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 min-h-[36px] font-label text-label-sm hover:opacity-90 transition-opacity shrink-0"
+                  className="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 min-h-[44px] font-label text-label-sm hover:opacity-90 transition-opacity shrink-0"
                 >
                   <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                     photo_camera
@@ -269,7 +269,7 @@ export function DailyHealthView({
                           type="button"
                           onClick={() => onDeleteMeal(meal.id)}
                           aria-label={`Remove ${meal.name}`}
-                          className="p-1.5 text-light-on-surface-variant hover:text-status-critical shrink-0"
+                          className="w-11 h-11 flex items-center justify-center text-light-on-surface-variant hover:text-status-critical shrink-0 rounded-full"
                         >
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                             delete
@@ -310,7 +310,7 @@ export function DailyHealthView({
               <button
                 type="button"
                 onClick={() => onAddWater(0.25)}
-                className="w-full rounded-full bg-status-info-container text-status-info py-2 min-h-[36px] font-label text-label-sm font-semibold hover:opacity-90 transition-opacity active:scale-[0.98]"
+                className="w-full rounded-full bg-status-info-container text-status-info py-2 min-h-[44px] font-label text-label-sm font-semibold hover:opacity-90 transition-opacity active:scale-[0.98]"
               >
                 + 250 ml
               </button>
@@ -401,7 +401,7 @@ export function DailyHealthView({
               <button
                 type="button"
                 onClick={() => onOpenModal('log-symptoms')}
-                className="rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-1.5 min-h-[36px] font-label text-label-sm shrink-0 hover:bg-light-surface-container-high transition-colors"
+                className="rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-2 min-h-[44px] font-label text-label-sm shrink-0 hover:bg-light-surface-container-high transition-colors"
               >
                 Log
               </button>
@@ -428,7 +428,7 @@ export function DailyHealthView({
               <button
                 type="button"
                 onClick={() => onOpenModal('mood-checkin')}
-                className="rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-1.5 min-h-[36px] font-label text-label-sm shrink-0 hover:bg-light-surface-container-high transition-colors"
+                className="rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-2 min-h-[44px] font-label text-label-sm shrink-0 hover:bg-light-surface-container-high transition-colors"
               >
                 Check in
               </button>

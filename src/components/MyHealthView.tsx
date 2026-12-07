@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FamilyProfile, RecordCategory } from '../types/health';
+import { BrandMark } from './BrandMark';
 
 interface MyHealthViewProps {
   profile: FamilyProfile;
@@ -34,7 +35,7 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
       {/* Page Title & Upload CTA */}
       <section
         aria-label="My Health header"
-        className="px-page-margin lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm"
+        className="px-4 sm:px-6 lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm"
       >
         <div>
           <p className="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">
@@ -47,7 +48,7 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
         <button
           type="button"
           onClick={() => onOpenModal('upload-report')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-md shrink-0 hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm min-h-[44px] font-label text-label-md shrink-0 hover:opacity-90 transition-opacity"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             upload_file
@@ -57,14 +58,17 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 px-page-margin lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
           {/* Medical Profile Summary & Emergency ID Card */}
           <section aria-label="Medical summary and emergency ID" className="flex flex-col gap-gutter-sm">
             <article className="rounded-xl bg-light-secondary dark:bg-dark-surface-container-low text-light-on-secondary p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-start justify-between gap-gutter-sm">
                 <div>
-                  <span className="font-label text-label-sm text-dark-primary">Medical Profile</span>
+                  <div className="flex items-center gap-1.5">
+                    <BrandMark variant="white" alt="AetherHealth mark" className="w-4 h-4" />
+                    <span className="font-label text-label-sm text-dark-primary">Medical Profile</span>
+                  </div>
                   <h2 className="font-headline text-title-lg text-light-on-secondary">
                     {profile.fullName} · {profile.age} yrs
                   </h2>
@@ -72,7 +76,7 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
                 <button
                   type="button"
                   onClick={() => onOpenModal('emergency-id')}
-                  className="inline-flex items-center gap-1 rounded-full bg-vital-lime text-botanical-green px-gutter-md py-1.5 min-h-[36px] font-label text-label-sm font-semibold shrink-0 hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1 rounded-full bg-vital-lime text-botanical-green px-gutter-md py-2 min-h-[44px] font-label text-label-sm font-semibold shrink-0 hover:opacity-90 transition-opacity"
                 >
                   <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                     qr_code_2
@@ -107,7 +111,7 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
           {/* Category Filter Chips */}
           <section
             aria-label="Record categories"
-            className="flex items-center gap-gutter-sm overflow-x-auto pb-1"
+            className="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-1"
           >
             {CATEGORIES.map((category) => {
               const pressed = selectedCategory === category;
@@ -119,7 +123,7 @@ export function MyHealthView({ profile, onOpenModal }: MyHealthViewProps) {
                   type="button"
                   aria-pressed={pressed}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-gutter-md py-1.5 min-h-[36px] font-label text-label-md shrink-0 whitespace-nowrap transition-colors ${
+                  className={`rounded-full px-gutter-md py-2 min-h-[44px] font-label text-label-md shrink-0 whitespace-nowrap transition-colors ${
                     pressed
                       ? 'bg-light-primary text-light-on-primary'
                       : 'bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary'

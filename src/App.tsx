@@ -19,8 +19,9 @@ import { DailyHealthView } from './components/DailyHealthView';
 import { ProfileView } from './components/ProfileView';
 import { AiAssistantView } from './components/AiAssistantView';
 import { HealthModals, type ActiveModalType } from './components/HealthModals';
+import { initNativeBridge, syncNativeSystemUI, triggerHaptic } from './lib/native';
 
-const STORAGE_KEY = 'aetherhealth_state_v1';
+const STORAGE_KEY = 'aetherhealth_state_v2';
 
 export default function App() {
   const [profiles, setProfiles] = useState<FamilyProfile[]>(() => {
@@ -76,7 +77,24 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
+    void syncNativeSystemUI(darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    return initNativeBridge({
+      onHardwareBack: () => {
+        if (modalState.type !== null) {
+          setModalState({ type: null });
+          return true;
+        }
+        if (activeTab !== 'home') {
+          setActiveTab('home');
+          return true;
+        }
+        return false;
+      },
+    });
+  }, [modalState.type, activeTab]);
 
   function showToast(msg: string) {
     setToast(msg);
@@ -106,11 +124,13 @@ export default function App() {
       }),
     }));
     if (medName) {
+      void triggerHaptic('light');
       showToast(nextTaken ? `Marked ${medName} taken` : `Marked ${medName} pending`);
     }
   }
 
   function handleAddWater(liters: number) {
+    void triggerHaptic('light');
     updateActiveProfile((p) => ({
       ...p,
       waterLiters: Number((p.waterLiters + liters).toFixed(2)),
@@ -340,10 +360,14 @@ export default function App() {
   return (
     <AppShell
       activeTab={activeTab}
-      onSelectTab={setActiveTab}
+      onSelectTab={(tab) => {
+        void triggerHaptic('selection');
+        setActiveTab(tab);
+      }}
       profiles={profiles}
       activeProfile={activeProfile}
       onSwitchProfile={(id) => {
+        void triggerHaptic('light');
         setActiveProfileId(id);
         const found = profiles.find((p) => p.id === id);
         if (found) showToast(`Switched to ${found.firstName}`);
@@ -437,7 +461,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-secondary text-light-on-secondary px-4 py-2 font-label text-label-md shadow-lg whitespace-nowrap"
+          className="fixed bottom-toast-safe lg:bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-secondary text-light-on-secondary px-4 py-2 font-label text-label-md shadow-lg whitespace-nowrap"
         >
           {toast}
         </div>

@@ -1,5 +1,6 @@
 import type { FamilyProfile } from '../types/health';
 import { Avatar } from './Avatar';
+import { BrandMark } from './BrandMark';
 
 interface ProfileViewProps {
   profiles: FamilyProfile[];
@@ -35,7 +36,7 @@ export function ProfileView({
       {/* Page Title */}
       <section
         aria-label="Profile header"
-        className="px-page-margin lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm"
+        className="px-4 sm:px-6 lg:px-8 pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm"
       >
         <div>
           <p className="font-label text-label-md text-light-on-primary-container dark:text-dark-primary">
@@ -48,7 +49,7 @@ export function ProfileView({
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-1.5 min-h-[36px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"
+          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2 min-h-[44px] font-label text-label-sm text-light-on-surface dark:text-dark-on-surface"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             {darkMode ? 'light_mode' : 'dark_mode'}
@@ -58,7 +59,7 @@ export function ProfileView({
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 px-page-margin lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
         <div className="lg:col-span-6 flex flex-col gap-gutter-md">
           {/* Patient Identity Card */}
           <section aria-label="Patient identity">
@@ -73,9 +74,12 @@ export function ProfileView({
                   />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="font-headline text-title-lg text-light-on-secondary truncate">
-                    {activeProfile.fullName}
-                  </h2>
+                  <div className="flex items-center gap-1.5">
+                    <BrandMark variant="white" alt="AetherHealth mark" className="w-4 h-4" />
+                    <h2 className="font-headline text-title-lg text-light-on-secondary truncate">
+                      {activeProfile.fullName}
+                    </h2>
+                  </div>
                   <p className="font-mono text-mono-sm text-dark-primary truncate">
                     ABHA: {activeProfile.abhaId}
                   </p>
@@ -89,7 +93,7 @@ export function ProfileView({
                 type="button"
                 onClick={() => onOpenModal('edit-profile')}
                 aria-label="Edit profile"
-                className="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity"
+                className="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   edit

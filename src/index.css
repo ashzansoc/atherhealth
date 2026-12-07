@@ -2,47 +2,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Brand & Accent Colors */
-  --color-deep-forest-green: #126B55;
-  --color-botanical-green: #0A362C;
-  --color-emerald: #20A67A;
-  --color-vital-lime: #D9F99D;
-  --color-teal-accent: #0F766E;
-  --color-soft-mint: #E8F5EF;
-  --color-deep-navy: #152B3C;
-  --color-slate: #64748B;
+  /* Updated Stitch Visual Refresh Palette */
+  --color-deep-forest-green: #16A34A;
+  --color-botanical-green: #14532D;
+  --color-emerald: #22C55E;
+  --color-vital-lime: #DCFCE7;
+  --color-teal-accent: #2563EB;
+  --color-spectrum-blue: #4285F4;
+  --color-spectrum-violet: #8B5CF6;
+  --color-spectrum-rose: #EC4899;
+  --color-spectrum-amber: #F59E0B;
+  --color-spectrum-green: #34A853;
+  --color-soft-mint: #EFF6FF;
+  --color-deep-navy: #111827;
+  --color-slate: #475569;
 
   /* Semantic Status Colors */
-  --color-status-normal: #126B55;
-  --color-status-normal-container: #E8F5EF;
+  --color-status-normal: #15803D;
+  --color-status-normal-container: #DCFCE7;
   --color-status-attention: #B45309;
   --color-status-attention-container: #FEF3C7;
-  --color-status-critical: #B91C1C;
-  --color-status-critical-container: #FEE2E2;
+  --color-status-critical: #BE123C;
+  --color-status-critical-container: #FFE4E6;
   --color-status-info: #1D4ED8;
   --color-status-info-container: #DBEAFE;
 
   /* Light Surface & Content Tokens */
-  --color-light-primary: #126B55;
+  --color-light-primary: #2563EB;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #E8F5EF;
-  --color-light-on-primary-container: #00382B;
-  --color-light-secondary: #0A362C;
+  --color-light-primary-container: #EFF6FF;
+  --color-light-on-primary-container: #1E3A8A;
+  --color-light-secondary: #111827;
   --color-light-on-secondary: #FFFFFF;
   --color-light-secondary-container: #E2E8F0;
-  --color-light-on-secondary-container: #152B3C;
-  --color-light-background: #F7F9F8;
-  --color-light-on-background: #152B3C;
-  --color-light-surface: #F7F9F8;
+  --color-light-on-secondary-container: #0F172A;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F8FAFC;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #F1F5F3;
-  --color-light-surface-container: #E8F5EF;
-  --color-light-surface-container-high: #DCE5E1;
-  --color-light-on-surface: #152B3C;
-  --color-light-on-surface-variant: #64748B;
+  --color-light-surface-container-low: #F1F5F9;
+  --color-light-surface-container: #EFF6FF;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-on-surface: #0F172A;
+  --color-light-on-surface-variant: #475569;
   --color-light-outline: #94A3B8;
   --color-light-outline-variant: #E2E8F0;
-  --color-light-error: #B91C1C;
+  --color-light-error: #BE123C;
   --color-light-on-error: #FFFFFF;
 
   /* Dark Surface & Content Tokens */
@@ -193,6 +198,53 @@
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+}
+
+html,
+body {
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"],
+[role="menuitemradio"] {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.pt-safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe-bottom {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.bottom-toast-safe {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

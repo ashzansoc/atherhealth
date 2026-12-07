@@ -1,5 +1,6 @@
 import type { FamilyProfile, TabId } from '../types/health';
 import { Avatar } from './Avatar';
+import { BrandMark } from './BrandMark';
 
 interface HomeViewProps {
   profile: FamilyProfile;
@@ -52,18 +53,18 @@ export function HomeView({
       {/* Editorial Greeting */}
       <section
         aria-label="Greeting"
-        className="px-page-margin lg:px-8 pt-gutter-sm pb-gutter-lg text-center lg:text-left flex flex-col items-center lg:items-start gap-gutter-xs"
+        className="px-4 sm:px-6 lg:px-8 pt-gutter-sm pb-gutter-lg text-center lg:text-left flex flex-col items-center lg:items-start gap-gutter-xs"
       >
         <p className="font-label text-label-lg text-light-on-primary-container dark:text-dark-primary">
           {greetingPrefix}, {profile.firstName}
         </p>
-        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance max-w-[300px] lg:max-w-none">
+        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance max-w-sm lg:max-w-none">
           Your health, unified today.
         </h1>
       </section>
 
       {/* Main Content Grid */}
-      <main className="flex-1 px-page-margin lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
+      <main className="flex-1 px-4 sm:px-6 lg:px-8 pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-6 items-start">
         {/* Left / Primary Column */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
           {/* Health Overview Summary Card */}
@@ -72,12 +73,7 @@ export function HomeView({
               <div className="flex items-start justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-center gap-gutter-xs">
-                    <span
-                      className="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
-                      aria-hidden="true"
-                    >
-                      verified_user
-                    </span>
+                    <BrandMark variant="dark" alt="AetherHealth mark" className="w-5 h-5" />
                     <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
                       Health Overview
                     </h2>
@@ -90,7 +86,7 @@ export function HomeView({
                   type="button"
                   onClick={() => onNavigate('my-health')}
                   aria-label="Open full health overview"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary hover:opacity-90 transition-opacity shrink-0"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary hover:opacity-90 transition-opacity shrink-0"
                 >
                   <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                     north_east
@@ -147,9 +143,9 @@ export function HomeView({
               </div>
 
               <div className="flex flex-col gap-1.5 pt-gutter-xs">
-                <div className="w-full h-2.5 rounded-full bg-status-attention-container dark:bg-dark-surface-container overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-status-attention transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-spectrum-blue via-spectrum-green to-spectrum-amber transition-all duration-300"
                     style={{ width: `${profile.profileCompleteness}%` }}
                   />
                 </div>
@@ -173,7 +169,7 @@ export function HomeView({
               className="rounded-xl bg-light-secondary dark:bg-dark-surface-container-low text-light-on-secondary p-gutter-lg flex flex-col justify-between gap-gutter-md h-full text-left hover:opacity-95 transition-opacity"
             >
               <div className="flex items-center justify-between gap-gutter-xs w-full">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-spectrum-rose text-light-on-primary">
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                     favorite
                   </span>
@@ -223,11 +219,11 @@ export function HomeView({
           </section>
 
           {/* Compact Daily Metrics Strip */}
-          <section aria-label="Daily wellness metrics" className="grid grid-cols-4 gap-gutter-sm">
+          <section aria-label="Daily wellness metrics" className="grid grid-cols-4 gap-1.5 sm:gap-gutter-sm">
             <button
               type="button"
               onClick={() => onNavigate('daily')}
-              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-1.5 py-2.5 sm:p-gutter-sm min-h-[76px] flex flex-col items-center justify-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
             >
               <span
                 className="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
@@ -235,7 +231,7 @@ export function HomeView({
               >
                 dark_mode
               </span>
-              <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-mono text-xs sm:text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">
                 {currentStats.sleepText}
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -246,7 +242,7 @@ export function HomeView({
               type="button"
               onClick={() => onAddWater(0.25)}
               title="Tap to add 250 ml water"
-              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-1.5 py-2.5 sm:p-gutter-sm min-h-[76px] flex flex-col items-center justify-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
             >
               <span
                 className="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
@@ -254,7 +250,7 @@ export function HomeView({
               >
                 water_drop
               </span>
-              <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-mono text-xs sm:text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">
                 {profile.waterLiters.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1')} L
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -264,7 +260,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onOpenModal('medications')}
-              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-1.5 py-2.5 sm:p-gutter-sm min-h-[76px] flex flex-col items-center justify-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
             >
               <span
                 className="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
@@ -272,7 +268,7 @@ export function HomeView({
               >
                 medication
               </span>
-              <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-mono text-xs sm:text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">
                 {takenMedsCount}/{activeMedsCount}
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -282,7 +278,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onNavigate('daily')}
-              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
+              className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-1.5 py-2.5 sm:p-gutter-sm min-h-[76px] flex flex-col items-center justify-center text-center gap-1 hover:border-light-primary dark:hover:border-dark-primary transition-colors"
             >
               <span
                 className="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
@@ -290,7 +286,7 @@ export function HomeView({
               >
                 directions_run
               </span>
-              <span className="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span className="font-mono text-xs sm:text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums whitespace-nowrap">
                 {primaryWorkout ? `${primaryWorkout.durationMin}m` : '0m'}
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -327,7 +323,7 @@ export function HomeView({
                     )
                   }
                   aria-label="Explore AI insights"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary hover:opacity-90 transition-opacity shrink-0"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary hover:opacity-90 transition-opacity shrink-0"
                 >
                   <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                     north_east
@@ -348,11 +344,11 @@ export function HomeView({
             <h2 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
               Quick Actions
             </h2>
-            <div className="grid grid-cols-3 gap-gutter-sm">
+            <div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-3 gap-gutter-sm">
               <button
                 type="button"
                 onClick={() => onOpenModal('upload-report')}
-                className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col items-start justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change text-left min-h-[96px]"
+                className="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-3 sm:p-gutter-md flex flex-col items-start justify-between gap-gutter-md hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change text-left min-h-[92px] sm:min-h-[96px]"
               >
                 <span className="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-on-primary-container flex items-center justify-center">
                   <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -479,7 +475,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onToggleMedication(nextPendingMed.id)}
-                  className={`rounded-full px-gutter-md py-1.5 min-h-[36px] font-label text-label-md shrink-0 transition-colors ${
+                  className={`rounded-full px-gutter-md py-2 min-h-[44px] font-label text-label-md shrink-0 transition-colors ${
                     nextPendingMed.taken
                       ? 'bg-status-normal-container text-status-normal'
                       : 'bg-light-primary text-light-on-primary hover:opacity-90'
