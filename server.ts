@@ -71,9 +71,15 @@ async function createApp() {
 
   app.post('/api/ai/chat', async (req: Request, res: Response) => {
     try {
-      const { messages, profileContext } = req.body as {
+      const { messages, profileContext, attachment } = req.body as {
         messages?: Array<{ role: 'user' | 'assistant'; content: string }>;
         profileContext?: Record<string, unknown>;
+        attachment?: {
+          name?: string;
+          mimeType?: string;
+          imageBase64?: string;
+          textContent?: string;
+        };
       };
 
       if (!Array.isArray(messages) || messages.length === 0) {
@@ -85,7 +91,7 @@ async function createApp() {
       const systemInstruction = [
         'You are AetherHealth AI, a calm, clinical-grade personal and family health assistant.',
         'You help users interpret their lab results, wearable vitals, medication schedules, nutrition logs, and health insurance coverage.',
-        'Be concise, structured, empathetic, and grounded strictly in the provided patient profile data.',
+        'Be concise, structured, empathetic, and grounded strictly in the provided patient profile data and any attached document or image.',
         'Highlight abnormal values clearly, reference exact units and dates from the record, and include a brief reminder to consult a qualified physician for medical decisions.',
         'Do not use markdown code blocks or raw JSON. Use clean short paragraphs or bullet points.',
         '',
@@ -97,9 +103,28 @@ async function createApp() {
         .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`)
         .join('\n\n');
 
+      const textWithAttachment = attachment?.textContent
+        ? `${transcript}\n\nATTACHED DOCUMENT (${attachment.name ?? 'file'}):\n${attachment.textContent.slice(0, 8000)}`
+        : transcript;
+
+      const contents =
+        attachment?.imageBase64 && attachment?.mimeType
+          ? {
+              parts: [
+                {
+                  inlineData: {
+                    mimeType: attachment.mimeType,
+                    data: attachment.imageBase64,
+                  },
+                },
+                { text: textWithAttachment },
+              ],
+            }
+          : textWithAttachment;
+
       const response = await ai.models.generateContent({
         model: 'gemini-4-hydrogen',
-        contents: transcript,
+        contents,
         config: {
           systemInstruction,
         },

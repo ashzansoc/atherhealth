@@ -426,6 +426,8 @@ export default function App() {
           profile={activeProfile}
           seedPrompt={aiSeedPrompt}
           onClearSeedPrompt={() => setAiSeedPrompt(null)}
+          onOpenEmergencyId={() => setModalState({ type: 'emergency-id' })}
+          onShowToast={showToast}
         />
       )}
 
