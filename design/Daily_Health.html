@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Health — AetherHealth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="733f41d2a3ccd9b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#126B55',
+        'botanical-green': '#0A362C',
+        'emerald': '#20A67A',
+        'vital-lime': '#D9F99D',
+        'teal-accent': '#0F766E',
+        'soft-mint': '#E8F5EF',
+        'deep-navy': '#152B3C',
+        'slate': '#64748B',
+        'status-normal': '#126B55',
+        'status-normal-container': '#E8F5EF',
+        'status-attention': '#B45309',
+        'status-attention-container': '#FEF3C7',
+        'status-critical': '#B91C1C',
+        'status-critical-container': '#FEE2E2',
+        'status-info': '#1D4ED8',
+        'status-info-container': '#DBEAFE',
+        'light-primary': '#126B55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F5EF',
+        'light-on-primary-container': '#00382B',
+        'light-secondary': '#0A362C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#152B3C',
+        'light-background': '#F7F9F8',
+        'light-on-background': '#152B3C',
+        'light-surface': '#F7F9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F3',
+        'light-surface-container': '#E8F5EF',
+        'light-surface-container-high': '#DCE5E1',
+        'light-on-surface': '#152B3C',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#87D6BB',
+        'dark-on-primary': '#00382B',
+        'dark-primary-container': '#126B55',
+        'dark-on-primary-container': '#E8F5EF',
+        'dark-secondary': '#B3C9DF',
+        'dark-on-secondary': '#152B3C',
+        'dark-secondary-container': '#1E3548',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-background': '#0B151E',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B151E',
+        'dark-surface-container-lowest': '#0F1D28',
+        'dark-surface-container-low': '#152B3C',
+        'dark-surface-container': '#1B3347',
+        'dark-surface-container-high': '#243F56',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#243F56',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-gradient-to-b from-light-primary-container via-light-background to-light-background flex flex-col relative">
+
+    <!-- Top Brand & Utility Bar (Shell parity with HomeDashboardV2) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: avatar-image -->
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Ashutosh Verma" class="w-10 h-10 rounded-full overflow-hidden bg-light-primary-container border border-light-outline-variant shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA_4_rCbKTZGFvQvkyVsheDSqa3ekA846OGKaZFAKx1hlWLWEOhsW3XREiPBDt70ibXfhpzYvALZBlUFgGogCIpe4F4SIEvn4YkORYVAEd-eYVEcObrFasfHlPrFTi7_Ec7oi2OUkoVqxaTeKx1_yZwjDGjF8zfnaPZGDb_eggNv-qLuffQCzNXWm0qdjzPrEye41E2qZEJ9t5ACQmAcUE9DUsIjBmyPov6d365v6_iTrr24bnVcFm9qw" alt="Ashutosh Verma" class="w-full h-full object-cover" data-stitch-original-src="4eef9fad59055a66===../../images/avatar_ashutosh.jpg">
+        </div>
+        <div class="flex items-center gap-gutter-xs min-w-0">
+          <span class="font-headline text-title-lg text-light-on-surface">
+            <strong class="font-bold">aether</strong><span class="font-normal text-light-primary">health</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" aria-label="Switch family profile, currently Ashutosh" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">Ashutosh</span>
+          <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <button type="button" aria-label="Search health records" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 2 unread" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Title & Timeframe Switcher -->
+    <section aria-label="Daily Health header" class="px-page-margin pt-gutter-sm pb-gutter-md flex items-end justify-between gap-gutter-sm">
+      <div>
+        <p class="font-label text-label-md text-light-on-primary-container">Apple Watch · Synced</p>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Daily Health</h1>
+      </div>
+      <div class="inline-flex rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5">
+        <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1 font-label text-label-sm">Day</button>
+        <button type="button" class="rounded-full text-light-on-surface-variant px-gutter-md py-1 font-label text-label-sm">Week</button>
+        <button type="button" class="rounded-full text-light-on-surface-variant px-gutter-md py-1 font-label text-label-sm">Month</button>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Wearable Vitals Summary -->
+      <section aria-label="Wearable vitals" class="grid grid-cols-3 gap-gutter-sm">
+        <article class="rounded-xl bg-light-secondary text-light-on-secondary p-gutter-md flex flex-col gap-1">
+          <span class="font-body text-body-sm text-dark-primary">Resting HR</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-mono text-mono-lg text-light-on-secondary tabular-nums">62</span>
+            <span class="font-body text-body-sm text-dark-primary">bpm</span>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant">HRV</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">48</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">ms</span>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant">SpO2</span>
+          <div class="flex items-baseline gap-1">
+            <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">98</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Nutrition & Food Diary -->
+      <section aria-label="Nutrition tracker">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">Nutrition Diary</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Photo, voice, or search logging</p>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+              <span>Log meal</span>
+            </button>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <div class="flex items-baseline gap-1">
+              <span class="font-mono text-display-lg-mobile text-light-on-surface tabular-nums">1,420</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">/ 2,100 kcal</span>
+            </div>
+            <span class="font-label text-label-sm text-light-primary">680 kcal left</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Protein</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">78g</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Carbs</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">152g</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Fat</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">46g</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Fiber</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">22g</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Hydration & Sleep Split -->
+      <section aria-label="Hydration and sleep" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <!-- Hydration -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Hydration</span>
+            <span class="material-symbols-outlined text-status-info text-title-md" aria-hidden="true">water_drop</span>
+          </div>
+          <div>
+            <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">1.5</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">/ 2.5 L</span>
+          </div>
+          <button type="button" class="w-full rounded-full bg-status-info-container text-status-info py-1.5 font-label text-label-sm font-semibold">
+            + 250 ml
+          </button>
+        </article>
+
+        <!-- Sleep -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Sleep</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">dark_mode</span>
+          </div>
+          <div>
+            <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">6h 42m</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Deep 1h 24m · REM 1h 48m</p>
+          </div>
+          <span class="inline-flex items-center justify-center rounded-full bg-vital-lime text-botanical-green py-1 font-label text-label-sm font-semibold">
+            84% Consistency
+          </span>
+        </article>
+      </section>
+
+      <!-- Exercise, Symptom Journal & Mood -->
+      <section aria-label="Activity, symptoms, and mood" class="flex flex-col gap-gutter-sm">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_run</span>
+            </span>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface">Morning Brisk Walk</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">35 min · 3.1 km · 184 kcal</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-light-primary shrink-0">07:15 AM</span>
+        </article>
+
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-status-critical-container text-status-critical flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">healing</span>
+            </span>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface">Symptom Journal</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Voice or quick severity log</p>
+            </div>
+          </div>
+          <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface px-gutter-md py-1.5 font-label text-label-sm shrink-0">
+            Log
+          </button>
+        </article>
+
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-status-attention-container text-status-attention flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            </span>
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface">Private Mood &amp; Stress</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Separately encrypted · Personal only</p>
+            </div>
+          </div>
+          <button type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface px-gutter-md py-1.5 font-label text-label-sm shrink-0">
+            Check in
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Deep Forest Rounded Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="mt-auto relative w-full bg-light-secondary text-light-on-secondary rounded-t-xl px-gutter-sm pt-gutter-sm pb-gutter-md z-40">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-light-on-secondary py-1">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#my-health" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-light-on-secondary py-1">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_shared</span>
+            <span class="font-label text-label-sm">My Health</span>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="#ai-assistant" aria-label="AI Assistant" class="flex flex-col items-center gap-0.5 -mt-4">
+            <span class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-light-secondary shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-secondary">AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#daily-health" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-on-secondary py-1">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">vital_signs</span>
+            <span class="font-label text-label-sm">Daily</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-light-on-secondary py-1">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>
